@@ -18,14 +18,13 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            max-width: 500px;
+            max-width: 520px;
             margin: 0 auto;
             padding: 12px;
             background: var(--bg-light);
             color: var(--spacetv-navy);
         }
 
-        /* Header & Logo Styling */
         .brand-header {
             background: #ffffff;
             padding: 14px 16px;
@@ -36,13 +35,6 @@
             flex-direction: column;
             align-items: center;
             border-top: 4px solid var(--spacetv-teal);
-        }
-
-        .brand-logo {
-            max-height: 75px;
-            width: auto;
-            object-fit: contain;
-            margin-bottom: 6px;
         }
 
         .app-subtitle {
@@ -62,12 +54,11 @@
             margin-bottom: 12px;
         }
 
-        /* Configuration Inputs */
         .config-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .input-group {
@@ -81,7 +72,6 @@
             text-transform: uppercase;
             color: var(--spacetv-navy);
             margin-bottom: 4px;
-            letter-spacing: 0.4px;
         }
 
         .input-group input,
@@ -94,7 +84,6 @@
             color: var(--spacetv-navy);
             background: #f8fafc;
             outline: none;
-            transition: border-color 0.2s;
         }
 
         .input-group input:focus,
@@ -103,14 +92,35 @@
             background: #ffffff;
         }
 
-        /* Continuous Autofocus Viewport */
+        .sheet-meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #334155;
+            background: #f1f5f9;
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .mini-btn {
+            background: var(--spacetv-navy);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         #scanner-container {
             width: 100%;
             border-radius: 14px;
             overflow: hidden;
             background: #000;
             margin-bottom: 12px;
-            position: relative;
             border: 4px solid var(--spacetv-navy);
             transition: border-color 0.15s ease;
         }
@@ -125,24 +135,15 @@
             border-radius: 10px;
             text-align: center;
             font-weight: bold;
-            font-size: 15px;
+            font-size: 14px;
             margin-bottom: 12px;
             background: var(--spacetv-navy);
             color: white;
-            transition: all 0.15s ease;
             border-bottom: 3px solid var(--spacetv-teal);
         }
 
-        .flash-success {
-            background: var(--success-green) !important;
-            border-bottom-color: #1e7e34 !important;
-        }
-
-        .status-waiting {
-            background: var(--warning-amber) !important;
-            color: #1d1d1f !important;
-            border-bottom-color: #d97706 !important;
-        }
+        .flash-success { background: var(--success-green) !important; }
+        .status-waiting { background: var(--warning-amber) !important; color: #1d1d1f !important; }
 
         .meta-banner {
             background: #f8fafc;
@@ -150,120 +151,115 @@
             border-radius: 8px;
             padding: 8px 10px;
             font-size: 12px;
-            color: var(--spacetv-navy);
             margin-bottom: 10px;
-            line-height: 1.4;
         }
 
-        ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+        ul { list-style: none; padding: 0; margin: 0; }
 
         li {
             background: var(--spacetv-teal-light);
-            padding: 12px;
+            padding: 10px 12px;
             border-radius: 8px;
             margin-bottom: 6px;
             font-family: monospace;
-            font-size: 13.5px;
+            font-size: 13px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             border-left: 4px solid var(--spacetv-teal);
-            color: var(--spacetv-navy);
         }
 
-        .sc-num {
-            color: var(--spacetv-teal);
-            font-weight: 800;
+        li.dup-warning {
+            background: #fef2f2;
+            border-left-color: var(--danger-red);
+            color: #991b1b;
         }
+
+        .sc-num { color: var(--spacetv-teal); font-weight: 800; }
 
         .box-badge {
             display: inline-block;
             background: var(--spacetv-teal-light);
-            color: var(--spacetv-navy);
             border: 1px solid var(--spacetv-teal);
             padding: 4px 10px;
             border-radius: 6px;
             font-size: 12px;
             font-weight: 700;
-            margin-bottom: 10px;
         }
 
         .action-btn {
             background: var(--spacetv-teal);
             color: white;
             width: 100%;
-            padding: 16px;
+            padding: 15px;
             font-size: 16px;
             border-radius: 10px;
             border: none;
             font-weight: 700;
-            margin-top: 15px;
+            margin-top: 12px;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0, 149, 182, 0.25);
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .action-btn:active {
-            background: var(--spacetv-navy);
         }
 
         .clear-btn {
             background: transparent;
             color: var(--danger-red);
             width: 100%;
-            padding: 11px;
+            padding: 10px;
             font-size: 14px;
             border-radius: 8px;
             border: 1.5px solid var(--danger-red);
             font-weight: 700;
             margin-top: 8px;
             cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
+        }
+
+        table.preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            font-family: monospace;
+            margin-top: 8px;
+        }
+
+        table.preview-table th,
+        table.preview-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        table.preview-table th {
+            background: #f1f5f9;
+            font-family: sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
         }
     </style>
 </head>
 <body>
 
-    <!-- Space TV Network Brand Header -->
     <div class="brand-header">
-        <img src="SPACE TV LOGO.png" alt="Space TV Network" class="brand-logo" onerror="this.style.display='none'; document.getElementById('svgLogoFallback').style.display='block';">
-        <svg id="svgLogoFallback" style="display:none; height:64px; margin-bottom:6px;" viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg">
-            <path d="M135 28 H95 C80 28 80 48 95 48 H125 C140 48 140 68 125 68 H82" fill="none" stroke="#041e42" stroke-width="11" stroke-linecap="round"/>
-            <path d="M125 48 C140 48 140 68 125 68 H82" fill="none" stroke="#0095b6" stroke-width="11" stroke-linecap="round"/>
-            <circle cx="150" cy="28" r="6" fill="#041e42"/>
-            <path d="M158 18 A 14 14 0 0 1 168 32" fill="none" stroke="#0095b6" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M162 11 A 22 22 0 0 1 177 33" fill="none" stroke="#0095b6" stroke-width="3.5" stroke-linecap="round"/>
-            <text x="160" y="92" font-family="Arial, sans-serif" font-weight="900" font-size="24" text-anchor="middle" letter-spacing="2">
-                <tspan fill="#041e42">SPACE</tspan><tspan fill="#0095b6">TV</tspan>
-            </text>
-            <text x="160" y="106" font-family="Arial, sans-serif" font-weight="700" font-size="9" fill="#041e42" text-anchor="middle" letter-spacing="3">NETWORK</text>
-        </svg>
         <p class="app-subtitle">📥 Production Intake Scanner</p>
     </div>
 
-    <!-- Box Name & Destination Sheet Controls -->
+    <!-- Box Name & Live Destination Sheet Selector -->
     <div class="card">
         <div class="config-grid">
             <div class="input-group">
                 <label for="customBoxName">📦 Box / Carton Name</label>
-                <input type="text" id="customBoxName" placeholder="e.g. Accra Batch A" oninput="syncBoxNameDisplay()">
+                <input type="text" id="customBoxName" placeholder="e.g. Box 3" oninput="syncBoxNameDisplay()">
             </div>
             <div class="input-group">
                 <label for="targetSheet">📄 Destination Sheet</label>
-                <select id="targetSheet" onchange="saveSheetPreference()">
-                    <option value="Sheet1">Sheet1</option>
-                    <option value="Sheet2">Sheet2</option>
-                    <option value="Sheet3">Sheet3</option>
-                    <option value="Sheet4">Sheet4</option>
-                    <option value="Sheet5">Sheet5</option>
-                    <option value="CUSTOM">➕ Custom Sheet...</option>
+                <select id="targetSheet" onchange="onSheetChanged()">
+                    <option value="">Loading tabs...</option>
                 </select>
-                <input type="text" id="customSheetInput" placeholder="Enter exact tab name" style="display:none; margin-top:6px;">
+                <input type="text" id="customSheetInput" placeholder="New tab name" style="display:none; margin-top:6px;">
             </div>
+        </div>
+        <div class="sheet-meta-bar">
+            <span id="sheetStats">⏳ Connecting to Google Sheet...</span>
+            <button type="button" class="mini-btn" onclick="loadSheetsFromGoogle()">↻ Refresh Tabs</button>
         </div>
     </div>
 
@@ -274,64 +270,113 @@
 
     <!-- Live Status Bar -->
     <div id="statusBox" class="status-display">
-        STEP 1: Name Box above OR Scan Carton QR
+        STEP 1: Choose Sheet, then Scan Carton QR or Serial
     </div>
 
     <!-- Scanned Items Manifest -->
     <div id="intakeCard" class="card" style="display: none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3 id="intakeCartonTitle" style="margin: 0; color:var(--spacetv-navy); font-size: 16px;">📦 Box: Not Set</h3>
-            <span id="destinationBadge" class="box-badge" style="margin:0;">📄 Sheet1</span>
+            <h3 id="intakeCartonTitle" style="margin:0; font-size:16px;">📦 Box: Not Set</h3>
+            <span id="destinationBadge" class="box-badge">📄 -</span>
         </div>
         <div id="boxMetaBanner" class="meta-banner" style="display:none;"></div>
         <ul id="intakeList"></ul>
-        <button onclick="saveBox()" class="action-btn">💾 Save Box Manifest</button>
+        <button onclick="saveBox()" class="action-btn">💾 Save Box to Selected Sheet</button>
         <button onclick="resetIntake()" class="clear-btn">🔄 Clear & Restart Box</button>
     </div>
 
+    <!-- Live Preview of Selected Sheet Table -->
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13px;">📊 Live Sheet Preview (Last 10 Rows)</strong>
+            <button type="button" class="mini-btn" onclick="loadSheetRows(getSelectedSheet())">↻ Reload Table</button>
+        </div>
+        <div id="tablePreviewContainer" style="margin-top:6px; font-size:12px; color:#64748b;">
+            Select a sheet above to inspect existing rows.
+        </div>
+    </div>
+
 <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2zX_2nNsx9nNw8Bfpk8nTqM8donWQOWPlAUjTwQcAko3_CqD-C25UcoD7JkGgamK2/exec";
+
     let currentCarton = '';
     let temporaryBarcodes = [];
-    let scannedHistory = [];
+    let scannedSerials = new Set();
+    let existingSheetIUCs = new Set();
     let html5QrcodeScanner = null;
     let lastScannedCode = '';
     let lastScanTime = 0;
     let expectsSerial = true;
 
     window.addEventListener('DOMContentLoaded', () => {
-        const savedSheet = localStorage.getItem('spacetv_target_sheet');
-        if (savedSheet) {
-            const select = document.getElementById('targetSheet');
-            const optionExists = Array.from(select.options).some(opt => opt.value === savedSheet);
-            if (optionExists) {
-                select.value = savedSheet;
-            } else {
-                select.value = 'CUSTOM';
-                const customInput = document.getElementById('customSheetInput');
-                customInput.style.display = 'block';
-                customInput.value = savedSheet;
-            }
-        }
-        updateDestinationBadge();
+        loadSheetsFromGoogle();
         initCamera();
     });
 
-    function saveSheetPreference() {
+    async function loadSheetsFromGoogle() {
+        const stats = document.getElementById('sheetStats');
+        const select = document.getElementById('targetSheet');
+        stats.innerText = '⏳ Loading tabs...';
+
+        try {
+            const res = await fetch(`${APPS_SCRIPT_URL}?action=getSheets`);
+            const data = await res.json();
+            if (data.status !== 'ok' || !Array.isArray(data.sheets)) {
+                throw new Error(data.message || 'Invalid sheet list response');
+            }
+
+            const savedSheet = localStorage.getItem('spacetv_target_sheet');
+            select.innerHTML = '';
+
+            data.sheets.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.innerText = name;
+                select.appendChild(opt);
+            });
+
+            const customOpt = document.createElement('option');
+            customOpt.value = 'CUSTOM';
+            customOpt.innerText = '➕ New Custom Sheet...';
+            select.appendChild(customOpt);
+
+            if (savedSheet && data.sheets.includes(savedSheet)) {
+                select.value = savedSheet;
+            } else if (data.sheets.includes('Sheet 8')) {
+                select.value = 'Sheet 8';
+            } else if (data.sheets.length > 0) {
+                select.value = data.sheets[0];
+            }
+
+            onSheetChanged();
+        } catch (err) {
+            stats.innerText = `⚠️ Tab load failed: ${err.message}`;
+            select.innerHTML = `<option value="Sheet 8">Sheet 8 (offline)</option><option value="CUSTOM">➕ New Custom Sheet...</option>`;
+        }
+    }
+
+    function onSheetChanged() {
         const select = document.getElementById('targetSheet');
         const customInput = document.getElementById('customSheetInput');
+
         if (select.value === 'CUSTOM') {
             customInput.style.display = 'block';
             customInput.focus();
-        } else {
-            customInput.style.display = 'none';
-            localStorage.setItem('spacetv_target_sheet', select.value);
+            document.getElementById('destinationBadge').innerText = `📄 ${customInput.value.trim() || 'New Tab'}`;
+            return;
         }
-        updateDestinationBadge();
+
+        customInput.style.display = 'none';
+        const chosen = select.value;
+        localStorage.setItem('spacetv_target_sheet', chosen);
+        document.getElementById('destinationBadge').innerText = `📄 ${chosen}`;
+        loadSheetRows(chosen);
     }
 
     document.getElementById('customSheetInput').addEventListener('input', (e) => {
-        localStorage.setItem('spacetv_target_sheet', e.target.value.trim() || 'Sheet1');
-        updateDestinationBadge();
+        const val = e.target.value.trim() || 'Sheet1';
+        localStorage.setItem('spacetv_target_sheet', val);
+        document.getElementById('destinationBadge').innerText = `📄 ${val}`;
     });
 
     function getSelectedSheet() {
@@ -339,29 +384,50 @@
         if (select.value === 'CUSTOM') {
             return document.getElementById('customSheetInput').value.trim() || 'Sheet1';
         }
-        return select.value;
+        return select.value || 'Sheet1';
     }
 
-    function updateDestinationBadge() {
-        document.getElementById('destinationBadge').innerText = `📄 ${getSelectedSheet()}`;
+    async function loadSheetRows(sheetName) {
+        const stats = document.getElementById('sheetStats');
+        const container = document.getElementById('tablePreviewContainer');
+        if (!sheetName) return;
+
+        stats.innerText = `⏳ Reading "${sheetName}"...`;
+        container.innerHTML = 'Loading rows...';
+
+        try {
+            const res = await fetch(`${APPS_SCRIPT_URL}?action=getRows&sheet=${encodeURIComponent(sheetName)}`);
+            const data = await res.json();
+            if (data.status !== 'ok') throw new Error(data.message || 'Could not read rows');
+
+            const rows = data.rows || [];
+            existingSheetIUCs = new Set(rows.map(r => String(r.iuc || '').trim()).filter(Boolean));
+            stats.innerText = `✅ "${sheetName}": ${rows.length} rows logged`;
+
+            if (rows.length === 0) {
+                container.innerHTML = `No data rows yet on <strong>${sheetName}</strong>.`;
+                return;
+            }
+
+            const recent = rows.slice(-10).reverse();
+            let html = `<table class="preview-table"><thead><tr><th>Row</th><th>IUC / Smartcard</th><th>Status</th></tr></thead><tbody>`;
+            recent.forEach(r => {
+                html += `<tr><td>${r.row}</td><td>${r.iuc || '-'}</td><td>${r.status || '-'}</td></tr>`;
+            });
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+            updateIntakeUI();
+        } catch (err) {
+            stats.innerText = `⚠️ Could not read "${sheetName}"`;
+            container.innerHTML = `Preview error: ${err.message}`;
+        }
     }
 
     function syncBoxNameDisplay() {
         const typedName = document.getElementById('customBoxName').value.trim();
-        const statusBox = document.getElementById('statusBox');
-
         if (typedName) {
             currentCarton = typedName;
             document.getElementById('intakeCartonTitle').innerText = `📦 Box: ${currentCarton}`;
-            if (temporaryBarcodes.length === 0) {
-                statusBox.className = "status-display";
-                statusBox.innerText = `Box "${currentCarton}" Ready. Scan Carton QR or Serial...`;
-                expectsSerial = true;
-            }
-        } else if (temporaryBarcodes.length === 0) {
-            currentCarton = '';
-            statusBox.className = "status-display";
-            statusBox.innerText = "STEP 1: Name Box above OR Scan Carton QR";
         }
     }
 
@@ -371,7 +437,7 @@
             { facingMode: "environment" },
             { fps: 24, qrbox: (w, h) => ({ width: w * 0.85, height: h * 0.55 }) },
             onScanSuccess
-        ).catch(err => {
+        ).catch(() => {
             document.getElementById('statusBox').style.background = "#dc2626";
             document.getElementById('statusBox').innerText = "⚠️ Camera blocked. Open in Safari/Chrome with HTTPS.";
         });
@@ -382,26 +448,17 @@
         const statusBox = document.getElementById('statusBox');
         container.style.borderColor = '#28a745';
         statusBox.classList.add('flash-success');
-
         setTimeout(() => {
             container.style.borderColor = '#041e42';
             statusBox.classList.remove('flash-success');
         }, 300);
     }
 
-    /**
-     * Parses the new Master Box QR format:
-     * e.g. "DTH Model 11S DSD4143,07-09-2026,315216000338,S085059759X6,4373845191,..."
-     */
     function parseMasterBoxQR(rawText) {
-        const parts = rawText.trim().split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
-        let model = '';
-        let date = '';
-        let cNo = '';
+        const parts = rawText.trim().split(/[\r\n,]+/).map(s => s.replace(/Ser No:|IUC\/SC:/gi, '').trim()).filter(Boolean);
+        let model = '', date = '', cNo = '', i = 0;
         const items = [];
 
-        let i = 0;
-        // Detect the 3-field header (Model, Date, C/NO) if first item isn't a Serial Number
         if (parts.length >= 3 && !/^S\d{6,}/i.test(parts[0])) {
             model = parts[0];
             date = parts[1];
@@ -409,19 +466,12 @@
             i = 3;
         }
 
-        // Extract Serial + IUC pairs
         for (; i < parts.length; i++) {
-            const token = parts[i].replace(/Ser No:|IUC\/SC:/gi, '').trim();
-            if (/^S\d+[A-Z0-9]*$/i.test(token)) {
-                const sn = token;
-                const iuc = (i + 1 < parts.length)
-                    ? parts[i + 1].replace(/Ser No:|IUC\/SC:/gi, '').trim()
-                    : 'N/A';
-                items.push({ serial: sn, iuc: iuc });
-                i++; // skip the IUC token we just paired
+            if (/^S\d+[A-Z0-9]*$/i.test(parts[i])) {
+                items.push({ serial: parts[i], iuc: parts[i + 1] || 'N/A' });
+                i++;
             }
         }
-
         return { model, date, cNo, items };
     }
 
@@ -429,17 +479,10 @@
         const now = Date.now();
         if (decodedText === lastScannedCode && (now - lastScanTime) < 1200) return;
 
-        let cleaned = decodedText.replace(/Ser No:|IUC\/SC:/gi, '').trim();
-
-        if (scannedHistory.includes(cleaned)) {
-            console.log("Duplicate scan blocked: " + cleaned);
-            return;
-        }
-
+        const cleaned = decodedText.replace(/Ser No:|IUC\/SC:/gi, '').trim();
         lastScannedCode = decodedText;
         lastScanTime = now;
         triggerVisualFeedback();
-
         processIntakeScan(cleaned);
     }
 
@@ -447,13 +490,9 @@
         const statusBox = document.getElementById('statusBox');
         const typedBoxName = document.getElementById('customBoxName').value.trim();
 
-        // Check if this is a multi-item Master Box QR code (contains commas or newlines)
         if (code.includes(',') || code.includes('\n')) {
             const parsed = parseMasterBoxQR(code);
             if (parsed.items.length > 0) {
-                scannedHistory.push(code);
-
-                // Keep typed box name if set, otherwise use C/NO from the QR header
                 if (!typedBoxName && !currentCarton) {
                     currentCarton = parsed.cNo || 'MASTER_BOX';
                     document.getElementById('customBoxName').value = currentCarton;
@@ -461,38 +500,34 @@
                     currentCarton = typedBoxName;
                 }
 
-                // Show header metadata cleanly without polluting the IUC column
                 const metaBanner = document.getElementById('boxMetaBanner');
                 if (parsed.model || parsed.date || parsed.cNo) {
                     metaBanner.style.display = 'block';
-                    metaBanner.innerHTML = `<strong>Model:</strong> ${parsed.model || 'N/A'} &nbsp;|&nbsp; <strong>Date:</strong> ${parsed.date || 'N/A'} &nbsp;|&nbsp; <strong>C/NO:</strong> ${parsed.cNo || 'N/A'}`;
+                    metaBanner.innerHTML = `<strong>Model:</strong> ${parsed.model || 'N/A'} | <strong>Date:</strong> ${parsed.date || 'N/A'} | <strong>C/NO:</strong> ${parsed.cNo || 'N/A'}`;
                 }
 
-                // Append all extracted Serial / IUC pairs
-                let addedCount = 0;
+                let added = 0;
                 parsed.items.forEach(item => {
-                    if (!scannedHistory.includes(item.serial)) {
+                    if (!scannedSerials.has(item.serial)) {
+                        scannedSerials.add(item.serial);
                         temporaryBarcodes.push(item.serial, item.iuc);
-                        scannedHistory.push(item.serial, item.iuc);
-                        addedCount++;
+                        added++;
                     }
                 });
 
                 document.getElementById('intakeCard').style.display = 'block';
                 document.getElementById('intakeCartonTitle').innerText = `📦 Box: ${currentCarton}`;
                 statusBox.className = "status-display";
-                statusBox.innerText = `Captured ${addedCount} pairs from QR. Review & Save!`;
+                statusBox.innerText = `Captured ${added} pairs. Review & Save to ${getSelectedSheet()}.`;
                 expectsSerial = true;
                 updateIntakeUI();
                 return;
             }
         }
 
-        // Phase 1 (Single barcode mode): First scan sets Carton Name if not typed yet
         if (!typedBoxName && !currentCarton) {
             currentCarton = code;
             document.getElementById('customBoxName').value = code;
-            scannedHistory.push(code);
             document.getElementById('intakeCard').style.display = 'block';
             document.getElementById('intakeCartonTitle').innerText = `📦 Box: ${currentCarton}`;
             statusBox.className = "status-display";
@@ -501,26 +536,27 @@
             return;
         }
 
-        if (typedBoxName) {
-            currentCarton = typedBoxName;
+        if (typedBoxName) currentCarton = typedBoxName;
+        if (expectsSerial && scannedSerials.has(code)) {
+            statusBox.className = "status-display status-waiting";
+            statusBox.innerText = `Duplicate SN skipped: ${code}`;
+            return;
         }
 
-        // Phase 2 (Single barcode mode): Add Serial / IUC individually
         document.getElementById('intakeCard').style.display = 'block';
         document.getElementById('intakeCartonTitle').innerText = `📦 Box: ${currentCarton}`;
+        if (expectsSerial) scannedSerials.add(code);
         temporaryBarcodes.push(code);
-        scannedHistory.push(code);
 
         if (expectsSerial) {
             statusBox.className = "status-display status-waiting";
-            statusBox.innerText = `Captured SN. Scan matching IUC...`;
+            statusBox.innerText = "Captured SN. Scan matching IUC...";
             expectsSerial = false;
         } else {
             statusBox.className = "status-display";
-            statusBox.innerText = `Pair complete. Scan next Serial...`;
+            statusBox.innerText = "Pair complete. Scan next Serial...";
             expectsSerial = true;
         }
-
         updateIntakeUI();
     }
 
@@ -530,13 +566,15 @@
         for (let i = 0; i < temporaryBarcodes.length; i += 2) {
             const li = document.createElement('li');
             const serial = temporaryBarcodes[i];
-            const iuc = temporaryBarcodes[i + 1] || '⏳ Awaiting companion IUC...';
-            li.innerHTML = `<span><strong>SN:</strong> ${serial}</span> <span class="sc-num">IUC: ${iuc}</span>`;
+            const iuc = temporaryBarcodes[i + 1] || '⏳ Awaiting IUC...';
+            const existsInSheet = existingSheetIUCs.has(String(iuc).trim());
+            if (existsInSheet) li.classList.add('dup-warning');
+            li.innerHTML = `<span><strong>SN:</strong> ${serial}</span> <span class="sc-num">IUC: ${iuc}${existsInSheet ? ' ⚠️ IN SHEET' : ''}</span>`;
             list.appendChild(li);
         }
     }
 
-    function saveBox() {
+    async function saveBox() {
         const finalBoxName = document.getElementById('customBoxName').value.trim() || currentCarton || 'MASTER_BOX';
         const targetSheet = getSelectedSheet();
 
@@ -545,46 +583,54 @@
             return;
         }
 
-        let pairs = [];
+        const pairs = [];
         for (let i = 0; i < temporaryBarcodes.length; i += 2) {
             pairs.push({ serial: temporaryBarcodes[i], iuc: temporaryBarcodes[i + 1] || 'N/A' });
         }
 
         localStorage.setItem(`${targetSheet}_${finalBoxName}`, JSON.stringify(pairs));
 
-        fetch("/api/save", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                carton: finalBoxName,
-                sheetName: targetSheet,
-                pairs: pairs
-            })
-        })
-        .then(res => {
-            if (!res.ok) throw new Error("Server route response failure.");
-            alert(`✅ Box "${finalBoxName}" saved to [${targetSheet}]!`);
+        try {
+            const res = await fetch(APPS_SCRIPT_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                    carton: finalBoxName,
+                    sheetName: targetSheet,
+                    pairs: pairs
+                })
+            });
+
+            const text = await res.text();
+            let result;
+            try { result = JSON.parse(text); } catch { result = { status: 'ok', raw: text }; }
+
+            if (result.status !== 'ok') {
+                throw new Error(result.message || 'Server error');
+            }
+
+            const added = result.added ?? pairs.length;
+            const skipped = result.skippedDuplicates ?? 0;
+            alert(`✅ Saved to [${result.sheet || targetSheet}]: ${added} added, ${skipped} duplicates skipped.`);
             resetIntake();
-        })
-        .catch(err => {
-            alert(`Saved Locally! (Google Sheet Sync Error: ${err.message})`);
-            resetIntake();
-        });
+            loadSheetRows(targetSheet);
+        } catch (err) {
+            alert(`Saved Locally Only — Sheet Sync Failed: ${err.message}`);
+        }
     }
 
     function resetIntake() {
         currentCarton = '';
         temporaryBarcodes = [];
-        scannedHistory = [];
+        scannedSerials.clear();
         expectsSerial = true;
         document.getElementById('customBoxName').value = '';
-        document.getElementById('intakeCartonTitle').innerText = `📦 Box: Not Set`;
+        document.getElementById('intakeCartonTitle').innerText = '📦 Box: Not Set';
         document.getElementById('boxMetaBanner').style.display = 'none';
-        document.getElementById('boxMetaBanner').innerHTML = '';
         document.getElementById('intakeCard').style.display = 'none';
         document.getElementById('intakeList').innerHTML = '';
-        document.getElementById('statusBox').className = "status-display";
-        document.getElementById('statusBox').innerHTML = "STEP 1: Name Box above OR Scan Carton QR";
+        document.getElementById('statusBox').className = 'status-display';
+        document.getElementById('statusBox').innerText = 'STEP 1: Choose Sheet, then Scan Carton QR or Serial';
     }
 </script>
 </body>
