@@ -144,6 +144,17 @@
             border-bottom-color: #d97706 !important;
         }
 
+        .meta-banner {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            color: var(--spacetv-navy);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
         ul {
             list-style: none;
             padding: 0;
@@ -219,7 +230,6 @@
 
     <!-- Space TV Network Brand Header -->
     <div class="brand-header">
-        <!-- Uses your uploaded PNG file if hosted in the same folder, with an inline SVG fallback -->
         <img src="SPACE TV LOGO.png" alt="Space TV Network" class="brand-logo" onerror="this.style.display='none'; document.getElementById('svgLogoFallback').style.display='block';">
         <svg id="svgLogoFallback" style="display:none; height:64px; margin-bottom:6px;" viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg">
             <path d="M135 28 H95 C80 28 80 48 95 48 H125 C140 48 140 68 125 68 H82" fill="none" stroke="#041e42" stroke-width="11" stroke-linecap="round"/>
@@ -273,6 +283,7 @@
             <h3 id="intakeCartonTitle" style="margin: 0; color:var(--spacetv-navy); font-size: 16px;">📦 Box: Not Set</h3>
             <span id="destinationBadge" class="box-badge" style="margin:0;">📄 Sheet1</span>
         </div>
+        <div id="boxMetaBanner" class="meta-banner" style="display:none;"></div>
         <ul id="intakeList"></ul>
         <button onclick="saveBox()" class="action-btn">💾 Save Box Manifest</button>
         <button onclick="resetIntake()" class="clear-btn">🔄 Clear & Restart Box</button>
@@ -288,7 +299,6 @@
     let expectsSerial = true;
 
     window.addEventListener('DOMContentLoaded', () => {
-        // Restore last used sheet selection for convenience
         const savedSheet = localStorage.getItem('spacetv_target_sheet');
         if (savedSheet) {
             const select = document.getElementById('targetSheet');
@@ -345,7 +355,7 @@
             document.getElementById('intakeCartonTitle').innerText = `📦 Box: ${currentCarton}`;
             if (temporaryBarcodes.length === 0) {
                 statusBox.className = "status-display";
-                statusBox.innerText = `Box "${currentCarton}" Ready. Scan Serial Barcode...`;
+                statusBox.innerText = `Box "${currentCarton}" Ready. Scan Carton QR or Serial...`;
                 expectsSerial = true;
             }
         } else if (temporaryBarcodes.length === 0) {
@@ -358,8 +368,8 @@
     function initCamera() {
         html5QrcodeScanner = new Html5Qrcode("reader");
         html5QrcodeScanner.start(
-            { facingMode: "environment" }, 
-            { fps: 24, qrbox: (w, h) => ({ width: w * 0.85, height: h * 0.55 }) }, 
+            { facingMode: "environment" },
+            { fps: 24, qrbox: (w, h) => ({ width: w * 0.85, height: h * 0.55 }) },
             onScanSuccess
         ).catch(err => {
             document.getElementById('statusBox').style.background = "#dc2626";
@@ -372,24 +382,60 @@
         const statusBox = document.getElementById('statusBox');
         container.style.borderColor = '#28a745';
         statusBox.classList.add('flash-success');
-        
+
         setTimeout(() => {
             container.style.borderColor = '#041e42';
             statusBox.classList.remove('flash-success');
         }, 300);
     }
 
+    /**
+     * Parses the new Master Box QR format:
+     * e.g. "DTH Model 11S DSD4143,07-09-2026,315216000338,S085059759X6,4373845191,..."
+     */
+    function parseMasterBoxQR(rawText) {
+        const parts = rawText.trim().split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
+        let model = '';
+        let date = '';
+        let cNo = '';
+        const items = [];
+
+        let i = 0;
+        // Detect the 3-field header (Model, Date, C/NO) if first item isn't a Serial Number
+        if (parts.length >= 3 && !/^S\d{6,}/i.test(parts[0])) {
+            model = parts[0];
+            date = parts[1];
+            cNo = parts[2];
+            i = 3;
+        }
+
+        // Extract Serial + IUC pairs
+        for (; i < parts.length; i++) {
+            const token = parts[i].replace(/Ser No:|IUC\/SC:/gi, '').trim();
+            if (/^S\d+[A-Z0-9]*$/i.test(token)) {
+                const sn = token;
+                const iuc = (i + 1 < parts.length)
+                    ? parts[i + 1].replace(/Ser No:|IUC\/SC:/gi, '').trim()
+                    : 'N/A';
+                items.push({ serial: sn, iuc: iuc });
+                i++; // skip the IUC token we just paired
+            }
+        }
+
+        return { model, date, cNo, items };
+    }
+
     function onScanSuccess(decodedText) {
         const now = Date.now();
-        if (decodedText === lastScannedCode && (now - lastScanTime) < 1200) return; 
-        
-        let cleaned = decodedText.replace(/Ser No:|IUC\/SC:/g, '').trim();
+        if (decodedText === lastScannedCode && (now - lastScanTime) < 1200) return;
+
+        let cleaned = decodedText.replace(/Ser No:|IUC\/SC:/gi, '').trim();
 
         if (scannedHistory.includes(cleaned)) {
             console.log("Duplicate scan blocked: " + cleaned);
-            return; 
+            return;
         }
-        
+
         lastScannedCode = decodedText;
         lastScanTime = now;
         triggerVisualFeedback();
@@ -401,7 +447,48 @@
         const statusBox = document.getElementById('statusBox');
         const typedBoxName = document.getElementById('customBoxName').value.trim();
 
-        // Phase 1: If user hasn't typed a box name AND hasn't scanned a carton QR yet, treat first scan as Carton QR
+        // Check if this is a multi-item Master Box QR code (contains commas or newlines)
+        if (code.includes(',') || code.includes('\n')) {
+            const parsed = parseMasterBoxQR(code);
+            if (parsed.items.length > 0) {
+                scannedHistory.push(code);
+
+                // Keep typed box name if set, otherwise use C/NO from the QR header
+                if (!typedBoxName && !currentCarton) {
+                    currentCarton = parsed.cNo || 'MASTER_BOX';
+                    document.getElementById('customBoxName').value = currentCarton;
+                } else if (typedBoxName) {
+                    currentCarton = typedBoxName;
+                }
+
+                // Show header metadata cleanly without polluting the IUC column
+                const metaBanner = document.getElementById('boxMetaBanner');
+                if (parsed.model || parsed.date || parsed.cNo) {
+                    metaBanner.style.display = 'block';
+                    metaBanner.innerHTML = `<strong>Model:</strong> ${parsed.model || 'N/A'} &nbsp;|&nbsp; <strong>Date:</strong> ${parsed.date || 'N/A'} &nbsp;|&nbsp; <strong>C/NO:</strong> ${parsed.cNo || 'N/A'}`;
+                }
+
+                // Append all extracted Serial / IUC pairs
+                let addedCount = 0;
+                parsed.items.forEach(item => {
+                    if (!scannedHistory.includes(item.serial)) {
+                        temporaryBarcodes.push(item.serial, item.iuc);
+                        scannedHistory.push(item.serial, item.iuc);
+                        addedCount++;
+                    }
+                });
+
+                document.getElementById('intakeCard').style.display = 'block';
+                document.getElementById('intakeCartonTitle').innerText = `📦 Box: ${currentCarton}`;
+                statusBox.className = "status-display";
+                statusBox.innerText = `Captured ${addedCount} pairs from QR. Review & Save!`;
+                expectsSerial = true;
+                updateIntakeUI();
+                return;
+            }
+        }
+
+        // Phase 1 (Single barcode mode): First scan sets Carton Name if not typed yet
         if (!typedBoxName && !currentCarton) {
             currentCarton = code;
             document.getElementById('customBoxName').value = code;
@@ -414,17 +501,16 @@
             return;
         }
 
-        // Ensure currentCarton reflects the latest typed name if they typed one before scanning
         if (typedBoxName) {
             currentCarton = typedBoxName;
         }
 
-        // Phase 2: Add Serial / IUC Package Records
+        // Phase 2 (Single barcode mode): Add Serial / IUC individually
         document.getElementById('intakeCard').style.display = 'block';
         document.getElementById('intakeCartonTitle').innerText = `📦 Box: ${currentCarton}`;
         temporaryBarcodes.push(code);
         scannedHistory.push(code);
-        
+
         if (expectsSerial) {
             statusBox.className = "status-display status-waiting";
             statusBox.innerText = `Captured SN. Scan matching IUC...`;
@@ -434,7 +520,7 @@
             statusBox.innerText = `Pair complete. Scan next Serial...`;
             expectsSerial = true;
         }
-        
+
         updateIntakeUI();
     }
 
@@ -444,7 +530,7 @@
         for (let i = 0; i < temporaryBarcodes.length; i += 2) {
             const li = document.createElement('li');
             const serial = temporaryBarcodes[i];
-            const iuc = temporaryBarcodes[i+1] || '⏳ Awaiting companion IUC...';
+            const iuc = temporaryBarcodes[i + 1] || '⏳ Awaiting companion IUC...';
             li.innerHTML = `<span><strong>SN:</strong> ${serial}</span> <span class="sc-num">IUC: ${iuc}</span>`;
             list.appendChild(li);
         }
@@ -461,18 +547,18 @@
 
         let pairs = [];
         for (let i = 0; i < temporaryBarcodes.length; i += 2) {
-            pairs.push({ serial: temporaryBarcodes[i], iuc: temporaryBarcodes[i+1] || 'N/A' });
+            pairs.push({ serial: temporaryBarcodes[i], iuc: temporaryBarcodes[i + 1] || 'N/A' });
         }
-        
+
         localStorage.setItem(`${targetSheet}_${finalBoxName}`, JSON.stringify(pairs));
-        
+
         fetch("/api/save", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ 
-                carton: finalBoxName, 
-                sheetName: targetSheet, 
-                pairs: pairs 
+            body: JSON.stringify({
+                carton: finalBoxName,
+                sheetName: targetSheet,
+                pairs: pairs
             })
         })
         .then(res => {
@@ -493,6 +579,8 @@
         expectsSerial = true;
         document.getElementById('customBoxName').value = '';
         document.getElementById('intakeCartonTitle').innerText = `📦 Box: Not Set`;
+        document.getElementById('boxMetaBanner').style.display = 'none';
+        document.getElementById('boxMetaBanner').innerHTML = '';
         document.getElementById('intakeCard').style.display = 'none';
         document.getElementById('intakeList').innerHTML = '';
         document.getElementById('statusBox').className = "status-display";
